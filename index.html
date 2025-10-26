@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meditation Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <h1 class="title">🧘 Meditation Timer</h1>
+
+    <!-- Control Buttons -->
+    <div class="control-buttons flex-row">
+      <button id="startBtn">▶ Start</button>
+      <button id="pauseBtn">⏸ Pause</button>
+      <button id="stopBtn">⏹ Stop</button>
+      <button id="restartBtn">🔁 Restart</button>
+    </div>
+
+    <!-- Timer & Progress -->
+    <div class="timer-section flex-col">
+      <div id="stage-name" class="stage-title">Stage 1</div>
+      <div id="time-remaining" class="timer-text">00:00</div>
+      <div class="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="hideable-section">
+      <!-- Stage Settings -->
+      <div class="stages-section flex-row">
+        <div id="stages-container" class="stages"></div>
+
+        <div class="stage-buttons flex-col">
+          <button id="addStageBtn">➕ Add Stage</button>
+          <button id="removeStageBtn">➖ Remove Stage</button>
+        </div>
+      </div>
+
+      <!-- Bell Time -->
+      <div class="bell-section">
+        <label>🔔 Bell Play Time:
+          <input type="number" id="bellTime" value="3" min="1" /> sec
+        </label>
+      </div>
+
+      <!-- Favourites Section -->
+      <div class="favourite-section flex-row">
+        <div class="fav-left flex-col">
+          <input type="text" id="favName" placeholder="Favourite name..." />
+          <div class="fav-buttons flex-row">
+            <button id="saveFavBtn">💾 Save</button>
+            <button id="loadFavBtn">📂 Load</button>
+          </div>
+        </div>
+
+        <div class="fav-right flex-col">
+          <select id="favSelect" multiple size="3"></select>
+          <button id="removeFavBtn">🗑️ Delete Selected</button>
+        </div>
+      </div>
+    </div>
+
+    <audio id="bellSound" src="bell.mp3" preload="auto"></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
